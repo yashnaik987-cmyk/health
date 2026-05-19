@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Check-up Feedback</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="form-header">
+            <div class="logo-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+            </div>
+            <h1>Patient Feedback</h1>
+            <p>Your feedback helps us provide the best possible care. Please take a moment to rate your recent health check-up experience.</p>
+        </header>
+
+        <div class="form-container" id="formWrapper">
+            <form id="feedbackForm">
+                
+                <!-- Personal Info Section -->
+                <fieldset>
+                    <legend>Visit Details</legend>
+                    
+                    <div class="form-group">
+                        <label for="patientName">Full Name</label>
+                        <input type="text" id="patientName" name="patientName" placeholder="e.g. Jane Doe" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="visitDate">Date of Visit</label>
+                            <input type="date" id="visitDate" name="visitDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" name="department" required>
+                                <option value="" disabled selected>Select department...</option>
+                                <option value="general">General Practice</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Rating Section -->
+                <fieldset>
+                    <legend>Experience Ratings</legend>
+                    <p class="rating-instructions">Please rate the following out of 5 (1 = Poor, 5 = Excellent).</p>
+
+                    <!-- Rating 1 -->
+                    <div class="rating-group">
+                        <label class="rating-label">Wait Time</label>
+                        <div class="rating-options">
+                            <input type="radio" id="wait1" name="waitTime" value="1" required><label for="wait1">1</label>
+                            <input type="radio" id="wait2" name="waitTime" value="2"><label for="wait2">2</label>
+                            <input type="radio" id="wait3" name="waitTime" value="3"><label for="wait3">3</label>
+                            <input type="radio" id="wait4" name="waitTime" value="4"><label for="wait4">4</label>
+                            <input type="radio" id="wait5" name="waitTime" value="5"><label for="wait5">5</label>
+                        </div>
+                    </div>
+
+                    <!-- Rating 2 -->
+                    <div class="rating-group">
+                        <label class="rating-label">Doctor's Care & Attention</label>
+                        <div class="rating-options">
+                            <input type="radio" id="care1" name="care" value="1" required><label for="care1">1</label>
+                            <input type="radio" id="care2" name="care" value="2"><label for="care2">2</label>
+                            <input type="radio" id="care3" name="care" value="3"><label for="care3">3</label>
+                            <input type="radio" id="care4" name="care" value="4"><label for="care4">4</label>
+                            <input type="radio" id="care5" name="care" value="5"><label for="care5">5</label>
+                        </div>
+                    </div>
+
+                    <!-- Rating 3 -->
+                    <div class="rating-group">
+                        <label class="rating-label">Facility Cleanliness</label>
+                        <div class="rating-options">
+                            <input type="radio" id="clean1" name="cleanliness" value="1" required><label for="clean1">1</label>
+                            <input type="radio" id="clean2" name="cleanliness" value="2"><label for="clean2">2</label>
+                            <input type="radio" id="clean3" name="cleanliness" value="3"><label for="clean3">3</label>
+                            <input type="radio" id="clean4" name="cleanliness" value="4"><label for="clean4">4</label>
+                            <input type="radio" id="clean5" name="cleanliness" value="5"><label for="clean5">5</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Additional Info Section -->
+                <fieldset>
+                    <legend>Additional Feedback</legend>
+
+                    <div class="form-group inline-group">
+                        <label>Would you recommend our clinic to others?</label>
+                        <div class="toggle-group">
+                            <input type="radio" id="recommendYes" name="recommend" value="yes" required>
+                            <label for="recommendYes">Yes</label>
+                            <input type="radio" id="recommendNo" name="recommend" value="no">
+                            <label for="recommendNo">No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Any other comments or suggestions? (Optional)</label>
+                        <textarea id="comments" name="comments" rows="4" placeholder="Tell us how we can improve..."></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">Submit Feedback</span>
+                        <div class="spinner" id="spinner"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Message (Hidden by default) -->
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h2>Thank You!</h2>
+            <p>Your feedback has been submitted successfully. We appreciate you taking the time to help us improve our care.</p>
+            <button class="reset-btn" id="resetBtn">Submit Another Response</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
